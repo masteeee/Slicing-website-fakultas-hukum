@@ -1,77 +1,305 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap');
+
+  .prodi-card {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto 2rem;
+    padding: 36px 32px 2.25rem;
+    background-color: #ffffff;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)), url('https://cms.unpam.ac.id/storage/assets/pages/content/O02reEx6ECrROhwjGBQsfx8mK6kZuBXfHJWe7p0h.png');
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border: 1px solid #e0dada;
+    border-radius: 22px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+  }
+
+  .prodi-hero-box {
+    position: relative;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid #e7d4d4;
+    box-shadow: 0 8px 24px rgba(128, 0, 0, 0.12);
+    margin-bottom: 24px;
+    background: #2b0909;
+  }
+
+  .prodi-hero-box img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: clamp(200px, 32vw, 310px) !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    transition: transform 0.45s ease;
+  }
+
+  .prodi-hero-box:hover img {
+    transform: scale(1.03);
+  }
+
+  .prodi-hero-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28px 20px 14px;
+    background: linear-gradient(to top, rgba(90, 0, 0, 0.88) 0%, rgba(90, 0, 0, 0.45) 60%, transparent 100%);
+    color: #ffffff;
+    font-family: 'Geist', Arial, sans-serif;
+  }
+
+  .prodi-hero-badge {
+    display: inline-block;
+    background: #ffc801;
+    color: #5c0000;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .prodi-hero-sub {
+    font-size: clamp(12.5px, 1.5vw, 15px);
+    font-weight: 500;
+    color: #fff7f7;
+    margin: 0;
+  }
+
+  .prodi-highlights {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .prodi-stat-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #ead4d4;
+    border-top: 3.5px solid #990000;
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(128, 0, 0, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .prodi-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(153, 0, 0, 0.12);
+  }
+
+  .prodi-stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #990000;
+    margin-bottom: 4px;
+  }
+
+  .prodi-stat-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3b1212;
+    line-height: 1.35;
+  }
+
+  .prodi-gallery-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 22px 0;
+  }
+
+  .prodi-gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e5d2d2;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+
+  .prodi-gallery-item img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 190px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    transition: transform 0.35s ease;
+  }
+
+  .prodi-gallery-item:hover img {
+    transform: scale(1.04);
+  }
+
+  .prodi-gallery-cap {
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #800000;
+    text-align: center;
+    background: #fff9f9;
+    border-top: 1px solid #f0e0e0;
+  }
+
+  .prodi-callout {
+    background: linear-gradient(135deg, #fff8f8 0%, #fff1f1 100%);
+    border-left: 4px solid #990000;
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin-top: 20px;
+    color: #6b0808;
+    font-size: 14px;
+    line-height: 1.65;
+    text-align: justify;
+    box-shadow: 0 3px 10px rgba(128, 0, 0, 0.05);
+  }
+
+  @media (max-width: 768px) {
+    .prodi-card {
+      padding: 24px 16px 2rem !important;
+    }
+
+    .prodi-highlights {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .prodi-gallery-row {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 
 <div
-  style="width:100%; margin:0; padding:30px 16px; background: #ffffff; box-sizing:border-box; font-family:'Geist',Arial,Helvetica,sans-serif; color:#2d2020;">
+  style="width:100%; margin:0; padding:30px 16px 10px; background: #ffffff; box-sizing:border-box; font-family:'Geist',Arial,Helvetica,sans-serif; color:#2d2020;">
 
-  <div
-    style="width:100%; max-width:860px; margin:0 auto; padding:36px 28px; background-color:#ffffff; background-image:linear-gradient(rgba(255,255,255,0.65), rgba(255,255,255,0.65)),url('https://cms.unpam.ac.id/storage/assets/pages/content/O02reEx6ECrROhwjGBQsfx8mK6kZuBXfHJWe7p0h.png'); background-position:center center; background-repeat:no-repeat; background-size:cover; border:1px solid #e0dada; border-radius:22px; box-shadow:0 12px 32px rgba(0,0,0,0.08); box-sizing:border-box;">
+  <div class="prodi-card">
 
-    <div style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 100%; margin: 0 auto clamp(22px, 3.5vw, 36px); box-sizing: border-box;">
+    <!-- HEADER LOGO & JUDUL -->
+    <div style="display: flex; flex-direction: row; align-items: center; justify-content: center; gap: clamp(16px, 4vw, 38px); width: 100%; margin: 0 auto clamp(20px, 3.2vw, 30px); box-sizing: border-box; text-align: center;">
 
-          <!-- LOGO YAYASAN SASMITA JAYA (DI KIRI) -->
-          <div style="display: flex; flex-direction: row; align-items: center; justify-content: center; gap: clamp(20px, 4vw, 40px); width: 100%; max-width: 100%; margin: 0 auto clamp(22px, 3.5vw, 36px); box-sizing: border-box; text-align: center;">
+      <!-- LOGO YAYASAN SASMITA JAYA (DI KIRI) -->
+      <div style="flex: 0 0 clamp(45px, 8vw, 75px); min-width: 0; display: flex; align-items: center; justify-content: center;">
+        <img src="https://satu.unpam.ac.id/assets/ysj-logo-AIAnzpNM.png" alt="Logo Yayasan"
+          style="width: 100%; height: auto; display: block; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12));">
+      </div>
 
-              <!-- LOGO YAYASAN SASMITA JAYA (DI KIRI) -->
-              <div style="flex: 0 0 clamp(45px, 8vw, 75px); min-width: 0; display: flex; align-items: center; justify-content: center;">
-                <img src="https://satu.unpam.ac.id/assets/ysj-logo-AIAnzpNM.png" alt="Logo Yayasan"
-                  style="width: 100%; height: auto; display: block; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12));">
-              </div>
+      <!-- TEKS JUDUL PROFIL (DI TENGAH) -->
+      <div style="flex: 0 1 auto; min-width: 0; text-align: center; overflow-wrap: break-word;">
+        <div style="font-family: 'Geist', Arial, sans-serif; font-size: clamp(10px, 2vw, 20px); font-weight: 600; background: linear-gradient(to right, #990000 0%, #FE5722 20%, #FE5722 70%, #990000 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: #800000; letter-spacing: 0.3px; line-height: 1.2; text-transform: uppercase;">
+          PROFIL PRODI HUKUM S-1
+        </div>
+        <div style="font-family: 'Geist', Arial, sans-serif; font-size: clamp(15px, 3.5vw, 38px); font-weight: 600; line-height: 1.1; background: linear-gradient(to right, #990000 0%, #FE5722 20%, #FE5722 70%, #990000 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: #800000; letter-spacing: -0.5px; text-transform: uppercase;">
+          FAKULTAS HUKUM
+        </div>
+      </div>
 
-              <!-- TEKS JUDUL PROFIL (DI TENGAH DENGAN TEXT-ALIGN CENTER) -->
-              <div style="flex: 0 1 auto; min-width: 0; text-align: center; overflow-wrap: break-word;">
-                <div style="font-family: 'Geist', Arial, sans-serif; font-size: clamp(10px, 2vw, 20px); font-weight: 600; background: linear-gradient(to right, #990000 0%,#FE5722 20%, #FE5722 70%, #990000 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: #800000; letter-spacing: 0.3px; line-height: 1.2; text-transform: uppercase;">
-                  PROFIL PRODI HUKUM S-1
-                </div>
-                <div style="font-family: 'Geist', Arial, sans-serif; font-size: clamp(15px, 3.5vw, 38px); font-weight: 600; line-height: 1.1; background: linear-gradient(to right, #990000 0%, #FE5722 20%, #FE5722 70%, #990000 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: #800000; letter-spacing: -0.5px; text-transform: uppercase;">
-                  FAKULTAS HUKUM
-                </div>
-              </div>
+      <!-- LOGO UNIVERSITAS PAMULANG (DI KANAN) -->
+      <div style="flex: 0 0 clamp(45px, 8vw, 75px); min-width: 0; display: flex; align-items: center; justify-content: center;">
+        <img src="https://satu.unpam.ac.id/assets/unpam-logo-BVyurWhA.png" alt="Logo Universitas Pamulang"
+          style="width: 100%; height: auto; display: block; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12));">
+      </div>
 
-            <!-- LOGO UNIVERSITAS PAMULANG (DI KANAN) -->
-            <div style="flex: 0 0 clamp(45px, 8vw, 75px); min-width: 0; display: flex; align-items: center; justify-content: center;">
-              <img src="https://satu.unpam.ac.id/assets/unpam-logo-BVyurWhA.png" alt="Logo Universitas Pamulang"
-                style="width: 100%; height: auto; display: block; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12));">
-            </div>
-          </div>
+    </div>
 
-  </div>
+    <!-- HERO IMAGE FAKULTAS HUKUM -->
+    <div class="prodi-hero-box">
+      <img src="https://cms.unpam.ac.id/storage/assets/pages/content/vSKDLCOWd2bqYrBEwMoV2l2qaGzUO0QZWFW07pPE.png"
+        alt="Lingkungan Akademik dan Ruang Peradilan Semu Fakultas Hukum UNPAM">
+      <div class="prodi-hero-caption">
+        <span class="prodi-hero-badge">Program Studi Ilmu Hukum (S-1)</span>
+        <p class="prodi-hero-sub">Mencetak Sarjana Hukum yang Profesional, Humanis, dan Berintegritas</p>
+      </div>
+    </div>
 
-    <div style="font-family:'Geist',Arial,Helvetica,sans-serif; font-size:14px; line-height:1,5; text-align:justify;">
+    <!-- HIGHLIGHT INFO RINGKAS -->
+    <div class="prodi-highlights">
+      <div class="prodi-stat-card">
+        <div class="prodi-stat-label">Gelar Lulusan</div>
+        <div class="prodi-stat-value">Sarjana Hukum (S.H.)</div>
+      </div>
+      <div class="prodi-stat-card">
+        <div class="prodi-stat-label">4 Konsentrasi</div>
+        <div class="prodi-stat-value">Perdata, Pidana, HTN &amp; Internasional</div>
+      </div>
+      <div class="prodi-stat-card">
+        <div class="prodi-stat-label">Kurikulum</div>
+        <div class="prodi-stat-value">Berbasis Body of Knowledge</div>
+      </div>
+      <div class="prodi-stat-card">
+        <div class="prodi-stat-label">Pendekatan</div>
+        <div class="prodi-stat-value">Teori &amp; Praktik Peradilan</div>
+      </div>
+    </div>
 
-      <p style="margin:0 0 18px 0; color: #800000;">Program Studi Ilmu Hukum adalah program studi yang mempelajari
+    <!-- KONTEN NARASI -->
+    <div style="font-family:'Geist',Arial,Helvetica,sans-serif; font-size:14.5px; line-height:1.65; text-align:justify;">
+
+      <p style="margin:0 0 16px 0; color: #800000;">Program Studi Ilmu Hukum adalah program studi yang mempelajari
         berbagai sistem hukum
         yang berkaitan dengan kehidupan kemasyarakatan. Di dalam Prodi Ilmu Hukum, mahasiswa juga belajar mengenai
         perundang-undangan termasuk di dalamnya hukum dasar (konstitusi, hukum perdata, hukum dagang, hukum tata negara,
         hukum pidana, hukum tata pidana) hingga hukum internasional dengan cakupan yang cukup luas.</p>
 
-      <p style="margin:0 0 18px 0; color: #800000;">Gelar akademiknya adalah Sarjana Hukum (S.H.) dengan konsentrasi
+      <p style="margin:0 0 16px 0; color: #800000;">Gelar akademiknya adalah Sarjana Hukum (S.H.) dengan konsentrasi
         Hukum Perdata,
         Pidana, Tata Negara, dan Hukum Internasional.</p>
 
-      <p style="margin:0 0 18px 0; color: #800000;">Program Ilmu Hukum juga memiliki keunggulan dalam kurikulum yang
+      <p style="margin:0 0 16px 0; color: #800000;">Program Ilmu Hukum juga memiliki keunggulan dalam kurikulum yang
         dikembangkan
         mengacu kepada <em>body of knowledge</em>, dengan fokus penguatan kompetensi penelitian, keilmuan, dan
         keterampilan aplikasi di bidang hukum.</p>
 
-      <p style="margin:0 0 18px 0; color: #800000;">Mengembangkan ilmu, penelitian, dan pengabdian kepada masyarakat
+      <!-- GALERI DOKUMENTASI PEMBELAJARAN & PRAKTIK -->
+      <div class="prodi-gallery-row">
+        <div class="prodi-gallery-item">
+          <img src="https://cms.unpam.ac.id/storage/assets/pages/content/f34R1JZjsmiuSWx5x7AuTR419vZSwad4GYJlr549.png"
+            alt="Praktik Peradilan Semu Mahasiswa Hukum UNPAM">
+          <div class="prodi-gallery-cap">Penguatan Keterampilan Aplikasi &amp; Praktik Hukum</div>
+        </div>
+        <div class="prodi-gallery-item">
+          <img src="https://cms.unpam.ac.id/storage/assets/pages/content/kM5bXPsU57kPRm1U3akZmsvhDwFX4AlvjutBxZLI.png"
+            alt="Kegiatan Akademik Fakultas Hukum UNPAM">
+          <div class="prodi-gallery-cap">Optimalisasi Sarana Pembelajaran &amp; Tridharma</div>
+        </div>
+      </div>
+
+      <p style="margin:0 0 16px 0; color: #800000;">Mengembangkan ilmu, penelitian, dan pengabdian kepada masyarakat
         (tridharma
         perguruan tinggi) berbasis ilmu hukum secara terpadu yang dilakukan melalui pelaksanaan perkuliahan yang
         mengimplementasikan optimalisasi pemanfaatan sarana dan prasarana serta potensi diri mahasiswa dalam proses
         pembelajaran.</p>
 
-      <p style="margin:0 0 18px 0; color: #800000;">Mahasiswa yang telah menuntaskan pendidikan di prodi ini diharapkan
+      <p style="margin:0 0 16px 0; color: #800000;">Mahasiswa yang telah menuntaskan pendidikan di prodi ini diharapkan
         dapat menguasai
         dengan baik hukum dan sistem hukum di Indonesia, mempunyai keterampilan dan pengetahuan ilmiah untuk
         mengembangkan hukum, peka terhadap permasalahan keadilan dan masyarakat, mampu mengenali dan menganalisis
         permasalahan hukum, serta mampu menerapkan hukum dan peraturan perundang-undangan untuk menyelesaikan masalah
         hukum.</p>
 
-      <p style="margin:0; color: #800000;">Seorang Sarjana Hukum dituntut untuk mempunyai integritas dan etika
-        profesional yang didasari
-        oleh nilai-nilai humanis dan religius. Hal tersebut kemudian diimplementasikan ke dalam kode etik dan aturan
-        praktik hukum yang berlaku untuk melahirkan konstitusi yang adil dan demokratis.</p>
+      <div class="prodi-callout">
+        <strong>Integritas &amp; Etika Profesional:</strong> Seorang Sarjana Hukum dituntut untuk mempunyai integritas
+        dan etika profesional yang didasari oleh nilai-nilai humanis dan religius. Hal tersebut kemudian
+        diimplementasikan ke dalam kode etik dan aturan praktik hukum yang berlaku untuk melahirkan konstitusi yang adil
+        dan demokratis.
+      </div>
 
     </div>
 
@@ -79,7 +307,7 @@
 
     <div style="margin-top:22px; text-align:center;">
       <span
-        style="font-family:'Great Vibes',cursive; font-size:clamp(25px,4vw,42px); font-weight:500; font-style:normal; line-height:1.1; background:linear-gradient(to right,#800000 0%,#e13c23 45%,#800000 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; line-height:1.4;">Berbagi
+        style="font-family:'Great Vibes',cursive; font-size:clamp(25px,4vw,42px); font-weight:500; font-style:normal; line-height:1.4; background:linear-gradient(to right,#800000 0%,#e13c23 45%,#800000 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Berbagi
         Untuk Negeri</span>
     </div>
 
