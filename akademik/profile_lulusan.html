@@ -102,6 +102,31 @@
             transform: scale(1.05);
         }
 
+        .lulusan-photo.has-circle-bg {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 999px 999px;
+        }
+
+        .lulusan-photo.has-circle-bg::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #dcdcdc;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .lulusan-photo.has-circle-bg img {
+            position: relative;
+            z-index: 1;
+            object-position: bottom center;
+        }
+
 
     /* DESKRIPSI */
     .lulusan-content {
@@ -315,9 +340,9 @@
     <!-- PROFIL LULUSAN 4 -->
     <div class="lulusan-item reverse">
 
-        <div class="lulusan-photo">
+        <div class="lulusan-photo has-circle-bg">
             <!-- GANTI DENGAN FOTO LULUSAN 4 (LAWPRENEUR) -->
-            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 316 344'><rect width='316' height='344' rx='18' fill='%23efe6e6'/><circle cx='158' cy='125' r='48' fill='%23990000' opacity='0.22'/><path d='M86 276c0-40 32-72 72-72s72 32 72 72' fill='%23990000' opacity='0.22'/><text x='158' y='316' text-anchor='middle' font-family='Arial,sans-serif' font-size='20' font-weight='bold' fill='%23990000'>Lawpreneur</text></svg>"
+            <img src="https://cms.unpam.ac.id/storage/assets/pages/content/8wY53XB3bWgKrJBjUp3wCI4zr5mqH2y1IGMjAkvP.png"
                 alt="Lawpreneur">
         </div>
 
