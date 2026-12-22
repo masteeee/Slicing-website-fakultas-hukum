@@ -26,11 +26,12 @@
         box-sizing: border-box;
     }
 
+    /* KAPRODI PROPORSIONAL + SETENGAH BADAN */
     .org-top-card {
-        width: clamp(210px, 30%, 255px);
+        width: clamp(290px, 42%, 370px);
         background: linear-gradient(145deg, #990e0e 0%, #7a0808 60%, #5c0404 100%);
-        border-radius: 16px;
-        padding: 18px 16px 16px;
+        border-radius: 18px;
+        padding: 22px 20px 20px;
         text-align: center;
         box-shadow: 0 12px 26px rgba(128, 0, 0, 0.25);
         box-sizing: border-box;
@@ -43,33 +44,52 @@
     }
 
     .org-top-photo {
-        width: 108px;
-        height: 116px;
-        margin: 0 auto 12px;
-        padding: 6px 4px 0;
-        border-radius: 12px;
+        width: 215px;
+        height: 245px;
+        margin: 0 auto 14px;
+        padding: 8px 8px 0;
+        border-radius: 15px;
         background: #faf5f5;
         overflow: hidden;
         display: flex;
         align-items: flex-end;
         justify-content: center;
         box-sizing: border-box;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
     .org-top-photo img {
         width: 100% !important;
         height: 100% !important;
-        object-fit: contain !important;
-        object-position: center bottom !important;
+        object-fit: cover !important;
+        object-position: 50% 10% !important;
+        transform: scale(1.06) !important;
+        transform-origin: 50% 12% !important;
+        mix-blend-mode: multiply;
         display: block !important;
         margin: 0 !important;
         padding: 0 !important;
         border: 0 !important;
     }
 
+    .org-top-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.35;
+        margin-bottom: 4px;
+    }
+
+    .org-top-role {
+        font-size: 11.5px;
+        font-weight: 500;
+        color: #ffd6d6;
+        line-height: 1.25;
+    }
+
+    /* CARD PUTIH WAKIL & SEKRETARIS */
     .org-leader-card {
-        width: clamp(195px, 28%, 240px);
+        width: clamp(210px, 30%, 265px);
         background: #ffffff;
         border: 1.5px solid #d5b6b6;
         border-radius: 14px;
@@ -85,9 +105,26 @@
         box-shadow: 0 10px 24px rgba(128, 0, 0, 0.14);
     }
 
+    .org-leader-card .org-member-photo {
+        width: 98px;
+        height: 110px;
+        margin: 0 auto 10px;
+        border-radius: 10px;
+    }
+
+    .org-leader-card .org-member-name {
+        font-size: 12px;
+        margin-bottom: 4px;
+    }
+
+    .org-leader-card .org-member-role {
+        font-size: 10.5px;
+    }
+
+    /* FOTO DOSEN */
     .org-member-photo {
-        width: 82px;
-        height: 92px;
+        width: 94px;
+        height: 104px;
         margin: 0 auto 10px;
         border-radius: 10px;
         background: #f5eeee;
@@ -101,8 +138,8 @@
     .org-member-photo img {
         width: 100% !important;
         height: 100% !important;
-        object-fit: contain !important;
-        object-position: center bottom !important;
+        object-fit: cover !important;
+        object-position: center top !important;
         display: block !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -126,7 +163,7 @@
     .org-grid {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
         gap: 14px;
         box-sizing: border-box;
     }
@@ -176,13 +213,43 @@
             gap: 8px 14px !important;
         }
 
+        .org-top-card {
+            width: 100% !important;
+            max-width: 300px !important;
+            padding: 18px 14px 16px !important;
+        }
+
+        .org-top-photo {
+            width: 185px !important;
+            height: 210px !important;
+        }
+
+        .org-top-name {
+            font-size: 13px !important;
+        }
+
+        .org-top-role {
+            font-size: 11px !important;
+        }
+
         .org-leadership-row {
             gap: 12px !important;
         }
 
         .org-leader-card {
-            width: clamp(190px, 75%, 240px) !important;
+            width: 100% !important;
+            max-width: 245px !important;
             padding: 14px 12px !important;
+        }
+
+        .org-leader-card .org-member-photo {
+            width: 88px !important;
+            height: 98px !important;
+        }
+
+        .org-member-photo {
+            width: 82px !important;
+            height: 92px !important;
         }
 
         .org-grid {
@@ -229,13 +296,13 @@
             <!-- KETUA PROGRAM STUDI -->
             <div class="org-top-card">
                 <div class="org-top-photo">
-                    <img src="https://cms.unpam.ac.id/storage/assets/pages/content/ZwjIGRQTIkqaM1i07qsScrm4HdcMqGtXfQJP16g8.png"
+                    <img src="https://cms.unpam.ac.id/storage/assets/pages/content/kTtlAuXNQ66SNb8fz4MVDgKxQcpGy6PJVX3j5MIR.png"
                         alt="Assoc. Prof. Dr. HM. Rezky Pahlawan MP, S.H., M.H.">
                 </div>
-                <div style="font-size:12.5px; font-weight:700; color:#ffffff; line-height:1.3; margin-bottom:4px;">
+                <div class="org-top-name">
                     Assoc. Prof. Dr. HM. Rezky Pahlawan MP, S.H., M.H.
                 </div>
-                <div style="font-size:10.5px; font-weight:500; color:#ffd6d6; line-height:1.25;">
+                <div class="org-top-role">
                     Ketua Program Studi Ilmu Hukum S-1
                 </div>
             </div>
@@ -271,7 +338,7 @@
 
         </div>
 
-        <!-- BAGIAN 2: DOSEN PENGEMBANG FAKULTAS (LANGSUNG TAMPIL) -->
+        <!-- BAGIAN 2: DOSEN PENGEMBANG FAKULTAS -->
         <div style="text-align:center; margin-bottom:28px;">
             <div class="org-section-pill">Dosen Pengembang Fakultas</div>
             <div class="org-grid">
@@ -305,7 +372,7 @@
                             alt="Dr. Wafa Nihayati Inayah, S.H., M.H." loading="lazy">
                     </div>
                     <div class="org-member-name">Dr. Wafa Nihayati Inayah, S.H., M.H.</div>
-                    <div class="org-member-role">UPPS Penelitian & PKM Fakultas</div>
+                    <div class="org-member-role">UPPS Penelitian &amp; PKM Fakultas</div>
                 </div>
                 <div class="org-member-card" style="background:#ffffff; border:1.5px solid #d9c2c2;">
                     <div class="org-member-photo">
@@ -313,7 +380,7 @@
                             alt="Henni Rahayu HANDAYANI, S.H., M.H." loading="lazy">
                     </div>
                     <div class="org-member-name">Henni Rahayu HANDAYANI, S.H., M.H.</div>
-                    <div class="org-member-role">UPPS Keuangan & Sarpras Fakultas</div>
+                    <div class="org-member-role">UPPS Keuangan &amp; Sarpras Fakultas</div>
                 </div>
                 <div class="org-member-card" style="background:#ffffff; border:1.5px solid #d9c2c2;">
                     <div class="org-member-photo">
@@ -355,7 +422,7 @@
             <div style="width:2px; height:22px; border-left:2px solid #cfa8a8;"></div>
         </div>
 
-        <!-- BAGIAN 3: DOSEN PENGEMBANG PROGRAM STUDI (LANGSUNG TAMPIL) -->
+        <!-- BAGIAN 3: DOSEN PENGEMBANG PROGRAM STUDI -->
         <div style="text-align:center;">
             <div class="org-section-pill">Dosen Pengembang Prodi Ilmu Hukum</div>
             <div class="org-grid">
