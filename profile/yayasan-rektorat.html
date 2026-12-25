@@ -1,9 +1,99 @@
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap');
 
+    .yrk-details {
+        width: 100%;
+    }
+
+    .yrk-summary {
+        list-style: none;
+        cursor: pointer;
+        outline: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        user-select: none;
+        transition: transform 0.25s ease;
+    }
+
+    .yrk-summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .yrk-summary:hover {
+        transform: translateY(-4px);
+    }
+
+    .yrk-hint {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 3px 10px;
+        font-family: 'Geist', Arial, sans-serif;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #800000;
+        background: #fff4f4;
+        border: 1px solid #e4c2c2;
+        border-radius: 999px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .yrk-summary:hover .yrk-hint,
+    .yrk-details[open] .yrk-hint {
+        background: #800000;
+        color: #ffffff;
+        border-color: #800000;
+    }
+
+    .yrk-profile-box {
+        margin-top: 12px;
+        padding: 14px 14px 12px;
+        background: #ffffff;
+        border: 1.5px solid #800000;
+        border-top: 4px solid #800000;
+        border-radius: 14px;
+        box-shadow: 0 12px 28px rgba(128, 0, 0, 0.16);
+        text-align: left;
+        box-sizing: border-box;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .yrk-profile-box h4 {
+        font-family: 'Geist', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: #800000;
+        margin: 0 0 2px 0;
+        line-height: 1.3;
+    }
+
+    .yrk-profile-role {
+        font-family: 'Geist', Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        color: #c0392b;
+        margin: 0 0 10px 0;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #f0dede;
+    }
+
+    .yrk-profile-box p {
+        font-family: 'Geist', Arial, sans-serif;
+        font-size: 12px;
+        color: #3a2626;
+        line-height: 1.6;
+        margin: 0 0 8px 0;
+        text-align: justify;
+    }
+
+    .yrk-profile-box p:last-child {
+        margin-bottom: 0;
+    }
+
     /* ===== RESPONSIVE MOBILE: YAYASAN & REKTORAT ===== */
 
-    /* Header: di mobile, logo kiri & kanan berdampingan di atas judul */
     @media screen and (max-width: 640px) {
         .yrk-header {
             gap: 12px 18px !important;
@@ -35,7 +125,6 @@
         }
     }
 
-    /* Baris 1 (3 pimpinan): 1 kolom di mobile */
     @media screen and (max-width: 540px) {
         .yrk-row-top {
             flex-direction: row !important;
@@ -51,7 +140,6 @@
         }
     }
 
-    /* Baris 2 (4 wakil rektor): 2 kolom di mobile */
     @media screen and (max-width: 600px) {
         .yrk-row-bottom {
             flex-wrap: wrap !important;
@@ -66,7 +154,6 @@
         }
     }
 
-    /* Sangat kecil: nama font lebih kecil */
     @media screen and (max-width: 360px) {
         .yrk-name-top {
             font-size: 12.5px !important;
@@ -121,7 +208,7 @@
         </div>
 
         <!-- ========================================================
-             BAGIAN SUSUNAN PIMPINAN YAYASAN & REKTORAT (PURE INLINE CSS)
+             BAGIAN SUSUNAN PIMPINAN YAYASAN & REKTORAT
              ======================================================== -->
         <div style="width:100%; margin:clamp(20px, 3.5vw, 36px) 0 clamp(24px, 4vw, 40px) 0; box-sizing:border-box;">
 
@@ -132,182 +219,242 @@
                 <!-- 1. Dr. (H.C) Drs. H. Darsono -->
                 <div class="yrk-card-top"
                     style="flex:1 1 210px; max-width:250px; min-width:140px; display:flex; flex-direction:column; align-items:center; text-align:center; box-sizing:border-box;">
-                    <div
-                        style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
-                        <!-- ===================================================================
-                             [GANTI FOTO 1 DI SINI]: Ubah src di bawah dengan link foto dari CMS
-                             Contoh: <img src="https://cms.unpam.ac.id/storage/...png" ...>
-                             =================================================================== -->
-                        <img src="https://cms.unpam.ac.id/storage/assets/pages/content/uGvuB1mi9zF3HxSbNIZkDDQoRUEPVj2xRuxvenHK.png"
-                            alt="Dr. (H.C) Drs. H. Darsono"
-                            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block; margin:0; padding:0; border:0;">
-                    </div>
-                    <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
-                        <div class="yrk-name-top"
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(14px, 1.4vw, 17px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
-                            Dr. (H.C) Drs. H. Darsono
+                    <details class="yrk-details">
+                        <summary class="yrk-summary" title="Klik untuk melihat profil Dr. (H.C) Drs. H. Darsono">
+                            <div
+                                style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
+                                <img src="https://cms.unpam.ac.id/storage/assets/pages/content/uGvuB1mi9zF3HxSbNIZkDDQoRUEPVj2xRuxvenHK.png"
+                                    alt="Dr. (H.C) Drs. H. Darsono"
+                                    style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block; margin:0; padding:0; border:0;">
+                            </div>
+                            <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
+                                <div class="yrk-name-top"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(14px, 1.4vw, 17px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
+                                    Dr. (H.C) Drs. H. Darsono
+                                </div>
+                                <div class="yrk-role-top"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11.5px, 1.05vw, 13px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
+                                    Pendiri Yayasan Sasmita Jaya &amp; Universitas Pamulang
+                                </div>
+                                <span class="yrk-hint">Profil Pimpinan &#9662;</span>
+                            </div>
+                        </summary>
+                        <div class="yrk-profile-box">
+                            <h4>Dr. (H.C) Drs. H. Darsono</h4>
+                            <div class="yrk-profile-role">Pendiri Universitas Pamulang &amp; Yayasan Sasmita Jaya</div>
+                            <p>Informasi profil lengkap pimpinan belum ditambahkan.</p>
                         </div>
-                        <div class="yrk-role-top"
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11.5px, 1.05vw, 13px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
-                            Pendiri Yayasan Sasmita Jaya &amp; Universitas Pamulang
-                        </div>
-                    </div>
+                    </details>
                 </div>
 
                 <!-- 2. Dr. Pranoto, S.E., M.M. -->
                 <div class="yrk-card-top"
                     style="flex:1 1 210px; max-width:250px; min-width:140px; display:flex; flex-direction:column; align-items:center; text-align:center; box-sizing:border-box;">
-                    <div
-                        style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
-                        <!-- ===================================================================
-                             [GANTI FOTO 2 DI SINI]: Ubah src di bawah dengan link foto dari CMS
-                             Contoh: <img src="https://cms.unpam.ac.id/storage/...png" ...>
-                             =================================================================== -->
-                        <img src="https://cms.unpam.ac.id/storage/assets/pages/content/XHhwlpqrPPOUksrdO4KlO3QKqNDchCwibQqlS0nA.png"
-                            alt="Dr. Pranoto, S.E., M.M."
-                            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; display:block; margin:0; padding:0; border:0;">
-                    </div>
-                    <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
-                        <div class="yrk-name-top"
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(14px, 1.4vw, 17px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
-                            Dr. Pranoto, S.E., M.M.
+                    <details class="yrk-details">
+                        <summary class="yrk-summary" title="Klik untuk melihat profil Dr. Pranoto, S.E., M.M.">
+                            <div
+                                style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
+                                <img src="https://cms.unpam.ac.id/storage/assets/pages/content/XHhwlpqrPPOUksrdO4KlO3QKqNDchCwibQqlS0nA.png"
+                                    alt="Dr. Pranoto, S.E., M.M."
+                                    style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; display:block; margin:0; padding:0; border:0;">
+                            </div>
+                            <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
+                                <div class="yrk-name-top"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(14px, 1.4vw, 17px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
+                                    Dr. Pranoto, S.E., M.M.
+                                </div>
+                                <div class="yrk-role-top"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11.5px, 1.05vw, 13px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
+                                    Ketua Yayasan Sasmita Jaya
+                                </div>
+                                <span class="yrk-hint">Profil Pimpinan &#9662;</span>
+                            </div>
+                        </summary>
+                        <div class="yrk-profile-box">
+                            <h4>Dr. Pranoto, S.E., M.M.</h4>
+                            <div class="yrk-profile-role">Ketua Yayasan Sasmita Jaya</div>
+                            <p>Ketua Yayasan Sasmita Jaya yang memimpin pengembangan tata kelola kelembagaan, kemandirian pendidikan, serta penguatan ekosistem akademik di lingkungan Yayasan Sasmita Jaya dan Universitas Pamulang.</p>
                         </div>
-                        <div class="yrk-role-top"
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11.5px, 1.05vw, 13px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
-                            Ketua Yayasan Sasmita Jaya
-                        </div>
-                    </div>
+                    </details>
                 </div>
 
-                <!-- 3. Dr. E. Nurzaman, AM, M.M.,M.Si. -->
+                <!-- 3. Dr. E. Nurzaman, AM, M.M., M.Si. -->
                 <div class="yrk-card-top"
                     style="flex:1 1 210px; max-width:250px; min-width:140px; display:flex; flex-direction:column; align-items:center; text-align:center; box-sizing:border-box;">
-                    <div
-                        style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
-                        <!-- ===================================================================
-                             [GANTI FOTO 3 DI SINI]: Ubah src di bawah dengan link foto dari CMS
-                             Contoh: <img src="https://cms.unpam.ac.id/storage/...png" ...>
-                             =================================================================== -->
-                        <img src="https://cms.unpam.ac.id/storage/assets/pages/content/241NeGbhYvDmK4QgfgKPJPfPSsBiHOXugAFbM2dT.png"
-                            alt="Dr. E. Nurzaman, AM, M.M.,M.Si."
-                            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block; margin:0; padding:0; border:0;">
-                    </div>
-                    <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
-                        <div class="yrk-name-top"
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(14px, 1.4vw, 17px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
-                            Dr. E. Nurzaman, AM, M.M.,M.Si.
+                    <details class="yrk-details">
+                        <summary class="yrk-summary" title="Klik untuk melihat profil Dr. E. Nurzaman, AM, M.M., M.Si.">
+                            <div
+                                style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
+                                <img src="https://cms.unpam.ac.id/storage/assets/pages/content/241NeGbhYvDmK4QgfgKPJPfPSsBiHOXugAFbM2dT.png"
+                                    alt="Dr. E. Nurzaman, AM, M.M., M.Si."
+                                    style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block; margin:0; padding:0; border:0;">
+                            </div>
+                            <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
+                                <div class="yrk-name-top"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(14px, 1.4vw, 17px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
+                                    Dr. E. Nurzaman, AM, M.M., M.Si.
+                                </div>
+                                <div class="yrk-role-top"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11.5px, 1.05vw, 13px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
+                                    Rektor Universitas Pamulang
+                                </div>
+                                <span class="yrk-hint">Profil Pimpinan &#9662;</span>
+                            </div>
+                        </summary>
+                        <div class="yrk-profile-box">
+                            <h4>Dr. E. Nurzaman, AM, M.M., M.Si.</h4>
+                            <div class="yrk-profile-role">Rektor Universitas Pamulang</div>
+                            <p>Dr. E. Nurzaman AM adalah seorang akademisi dengan pengalaman dalam bidang manajemen pendidikan, pengembangan sumber daya manusia, serta peningkatan kompetensi guru dan tenaga kependidikan. Nurzaman menyelesaikan pendidikan Sarjana Kurikulum dan Teknologi Pendidikan di IKIP Bandung, kini Universitas Pendidikan Indonesia, pada 1982. Ia melanjutkan studi Magister Manajemen SDM di STIM Jakarta pada 2000 dan Magister Manajemen Kebijakan Publik di Universitas Gadjah Mada pada 2001, kemudian meraih gelar Doktor Manajemen Pendidikan dari Universitas Islam Bandung pada 2014. Pendidikan formal tersebut dilengkapi pelatihan lanjutan bidang keguruan di Australia pada 1985 dan pendidikan vokasi di Jerman pada 1989.</p>
+                            <p>Dalam ranah struktural, Nurzaman mengemban amanah sebagai Rektor Universitas Pamulang sejak 2021. Sebelumnya, ia menjabat sebagai Dekan Fakultas Keguruan dan Ilmu Pendidikan pada 2018–2019 serta Wakil Rektor I Bidang Akademik pada 2019–2021. Ia juga pernah memimpin Program Studi Manajemen dan Lembaga Diklat Kepala Sekolah Universitas Pamulang. Pengalaman tersebut melengkapi kiprahnya dalam pengelolaan akademik, pengembangan kelembagaan, dan pelatihan kepemimpinan pendidikan.</p>
+                            <p>Sebelum berkiprah dalam kepemimpinan Universitas Pamulang, Nurzaman menempuh perjalanan panjang di lingkungan Kementerian Pendidikan dan Kebudayaan. Ia pernah menjabat sebagai Kepala Pusat Pengembangan dan Pemberdayaan Pendidik dan Tenaga Kependidikan Taman Kanak-Kanak dan Pendidikan Luar Biasa pada 2011–2015, Sekretaris Direktorat Jenderal Guru dan Tenaga Kependidikan pada 2015–2018, serta Pelaksana Harian Direktur Jenderal Guru dan Tenaga Kependidikan pada 2017–2018. Pengalamannya juga mencakup tugas sebagai dosen Kopertis Wilayah III Jakarta, instruktur pendidikan dan kepemimpinan, serta Sekretaris Konsorsium Sertifikasi Guru.</p>
+                            <p>Sebagai penulis, Nurzaman menghasilkan karya “Pendidikan dan Profesi Keguruan dalam Membangun SDM” (2021), menjadi penulis utama “Pendidikan Bagi Anak-anak TKI di Sabah Malaysia” (2010), serta turut menyusun karya mengenai reformasi guru dan modul pembelajaran. Ia juga berbagi pengalaman sebagai narasumber dalam forum ilmiah, seminar, dan lokakarya nasional, serta mengikuti kegiatan pendidikan dan kunjungan di berbagai negara. Pengabdiannya memperoleh penghargaan Pemimpin Proyek Terbaik di lingkungan Direktorat Jenderal Manajemen Pendidikan pada 1999, serta tanda kehormatan Satyalancana Karya Satya 10, 20, dan 30 tahun dari Presiden Republik Indonesia.</p>
                         </div>
-                        <div class="yrk-role-top"
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11.5px, 1.05vw, 13px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
-                            Rektor Universitas Pamulang
-                        </div>
-                    </div>
+                    </details>
                 </div>
 
             </div>
 
             <!-- BARIS 2: 4 WAKIL REKTOR -->
-            <div
+            <div class="yrk-row-bottom"
                 style="display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:clamp(10px, 1.8vw, 18px); width:100%; box-sizing:border-box;">
 
-                <!-- 4. Dr. Ubaid Al Faruq, S.Pd., M.Pd. -->
-                <div
+                <!-- 4. Assoc. Prof. Dr. Ubaid Al Faruq, S.Pd., M.Pd. -->
+                <div class="yrk-card-bottom"
                     style="flex:1 1 150px; max-width:190px; min-width:130px; display:flex; flex-direction:column; align-items:center; text-align:center; box-sizing:border-box;">
-                    <div
-                        style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
-                        <!-- ===================================================================
-                             [GANTI FOTO 4 DI SINI]: Ubah src di bawah dengan link foto dari CMS
-                             Contoh: <img src="https://cms.unpam.ac.id/storage/...png" ...>
-                             =================================================================== -->
-                        <img src="https://cms.unpam.ac.id/storage/assets/pages/content/R4jZ1M9l1JAmLZt1HyjdHGfKuGebHrFCYGSCyxh4.png"
-                            alt="Dr. Ubaid Al Faruq, S.Pd., M.Pd."
-                            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block; margin:0; padding:0; border:0;">
-                    </div>
-                    <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
-                        <div
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(12.5px, 1.15vw, 15px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
-                            Assoc. Prof. Dr. Ubaid Al Faruq, S.Pd., M.Pd.
+                    <details class="yrk-details">
+                        <summary class="yrk-summary" title="Klik untuk melihat profil Assoc. Prof. Dr. Ubaid Al Faruq, S.Pd., M.Pd.">
+                            <div
+                                style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
+                                <img src="https://cms.unpam.ac.id/storage/assets/pages/content/R4jZ1M9l1JAmLZt1HyjdHGfKuGebHrFCYGSCyxh4.png"
+                                    alt="Assoc. Prof. Dr. Ubaid Al Faruq, S.Pd., M.Pd."
+                                    style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block; margin:0; padding:0; border:0;">
+                            </div>
+                            <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
+                                <div class="yrk-name-bottom"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(12.5px, 1.15vw, 15px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
+                                    Assoc. Prof. Dr. Ubaid Al Faruq, S.Pd., M.Pd.
+                                </div>
+                                <div class="yrk-role-bottom"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11px, 0.95vw, 12px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
+                                    Wakil Rektor I
+                                </div>
+                                <span class="yrk-hint">Profil Pimpinan &#9662;</span>
+                            </div>
+                        </summary>
+                        <div class="yrk-profile-box">
+                            <h4>Assoc. Prof. Dr. Ubaid Al Faruq, S.Pd., M.Pd.</h4>
+                            <div class="yrk-profile-role">Wakil Rektor I</div>
+                            <p>Dr. Ubaid Al Faruq, M.Pd. adalah seorang pendidik yang mendedikasikan perjalanan akademiknya pada penguatan manajemen pendidikan di Indonesia. Ubaid menuntaskan studi Sarjana (S-1) dan Magister (S-2) Pendidikan Ekonomi di Universitas Negeri Malang, serta meraih gelar Doktoral (S-3) Manajemen Pendidikan dari Universitas Pakuan. Kombinasi disiplin ilmu pendidikan dan manajemen ini membentuk perspektif yang komprehensif dalam melihat tata kelola institusi.</p>
+                            <p>Dalam ranah struktural, Ubaid saat ini mengemban amanah sebagai Wakil Rektor I Bidang Akademik Universitas Pamulang untuk periode ke-2 tahun 2024–2028 (periode ke-1 tahun 2021–2024). Baginya, peran ini merupakan ruang pengabdian untuk mengawal kualitas akademik dan inovasi kurikulum di perguruan tinggi secara berkelanjutan.</p>
+                            <p>Konsistensinya dalam riset teoretis maupun aplikatif bidang manajamen pendidikan tertuang dalam berbagai publikasi ilmiah internasional, di antaranya “The role of social media, service quality and public relation on organization image”; “Exploration Study On Improving Corporate Image in Private Universities” dan yang terbaru tahun 2026 yaitu “Modelling the Impact of Student Resilience on Attrition Risk in Higher Education: A Structural Equation Modelling”.</p>
+                            <p>Sebagai penulis, Ubaid juga telah melahirkan karya-karya referensi yang relevan bagi dunia akademik, seperti buku “Lentera Peradaban (Arsitektur Kepemimpinan Visioner Muda Dalam Demokratisasi Pendidikan Tinggi”, “Improving Corporate Image in Private Universities”, “Sejarah Teori-Teori Ekonomi”, “Koperasi &amp; UMKM”, serta “Pengembangan Buku Ajar di Perguruan Tinggi”. Pengalaman empirisnya juga sering dibagikan dalam berbagai forum strategis, baik nasional maupun internasional. Ubaid pernah hadir sebagai narasumber dalam diskusi mengenai: “Good University Governance in Private University” (KPPTI, Surabaya, 2025); “Kurikulum dan Teaching Factory di Perguruan Tinggi” (LLDIKTI 4, Jakarta, 2025); “A Digital Entrepreneurial Roadmap for Financial Independence” (International Conference Jakarta, 2025); “Entrepreneurial University sebagai implementasi MBKM Mandiri” (FGD LLDIKTI XIV, Jayapura, 2024); serta “Regional Employment Summit mengenai pemberdayaan melalui lapangan kerja bagi penyandang disabilitas” (Vietnam, 2024).</p>
                         </div>
-                        <div
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11px, 0.95vw, 12px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
-                            Wakil Rektor I
-                        </div>
-                    </div>
+                    </details>
                 </div>
 
-                <!-- 5. Dr. M. Wildan, S.S., M.A. -->
-                <div
+                <!-- 5. Assoc. Prof. Dr. M. Wildan, S.S., M.A. -->
+                <div class="yrk-card-bottom"
                     style="flex:1 1 150px; max-width:190px; min-width:130px; display:flex; flex-direction:column; align-items:center; text-align:center; box-sizing:border-box;">
-                    <div
-                        style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
-                        <!-- ===================================================================
-                             [GANTI FOTO 5 DI SINI]: Ubah src di bawah dengan link foto dari CMS
-                             Contoh: <img src="https://cms.unpam.ac.id/storage/...png" ...>
-                             =================================================================== -->
-                        <img src="https://cms.unpam.ac.id/storage/assets/pages/content/J7uMJKGRkOArFMXRNZ9sZwo8qYr2mYyKAeApGTlI.png"
-                            alt="Dr. M. Wildan, S.S., M.A."
-                            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; transform:scale(1.22); transform-origin:center bottom; display:block; margin:0; padding:0; border:0;">
-                    </div>
-                    <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
-                        <div
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(12.5px, 1.15vw, 15px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
-                            Assoc. Prof. Dr. M. Wildan, S.S., M.A.
+                    <details class="yrk-details">
+                        <summary class="yrk-summary" title="Klik untuk melihat profil Assoc. Prof. Dr. M. Wildan, S.S., M.A.">
+                            <div
+                                style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
+                                <img src="https://cms.unpam.ac.id/storage/assets/pages/content/J7uMJKGRkOArFMXRNZ9sZwo8qYr2mYyKAeApGTlI.png"
+                                    alt="Assoc. Prof. Dr. M. Wildan, S.S., M.A."
+                                    style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; transform:scale(1.22); transform-origin:center bottom; display:block; margin:0; padding:0; border:0;">
+                            </div>
+                            <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
+                                <div class="yrk-name-bottom"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(12.5px, 1.15vw, 15px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
+                                    Assoc. Prof. Dr. M. Wildan, S.S., M.A.
+                                </div>
+                                <div class="yrk-role-bottom"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11px, 0.95vw, 12px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
+                                    Wakil Rektor II
+                                </div>
+                                <span class="yrk-hint">Profil Pimpinan &#9662;</span>
+                            </div>
+                        </summary>
+                        <div class="yrk-profile-box">
+                            <h4>Assoc. Prof. Dr. M. Wildan, S.S., M.A.</h4>
+                            <div class="yrk-profile-role">Wakil Rektor II</div>
+                            <p>Dr. M. Wildan, S.S., M.A. adalah seorang akademisi dengan bidang keilmuan linguistik, khususnya sosiolinguistik, yang mengkaji hubungan bahasa, masyarakat, dan kebudayaan. Wildan menyelesaikan pendidikan Sarjana di UIN Syarif Hidayatullah Jakarta pada 2007, Magister di Universitas Gadjah Mada pada 2009, serta Doktor di UIN Syarif Hidayatullah Jakarta pada 2017, seluruhnya dalam bidang linguistik. Perjalanan akademiknya mencakup kajian etnografi komunikasi masyarakat Irires di Papua Barat hingga kontestasi Islam di Facebook. Latar belakang tersebut menjadi landasan pengembangan kajiannya mengenai penggunaan bahasa dalam kehidupan sosial dan ruang digital.</p>
+                            <p>Dalam ranah struktural, Wildan mengemban amanah sebagai Wakil Rektor II Bidang SDM, Keuangan, dan Aset Universitas Pamulang, dengan jabatan akademik Lektor Kepala dalam bidang Linguistik. Sebelumnya, ia menjabat sebagai Ketua Program Studi Sastra Indonesia pada 2012–2019, Ketua Lembaga Penjaminan Mutu pada 2016–2019, serta Wakil Rektor III Bidang Kemahasiswaan dan Alumni pada 2019–2025. Pengalaman tersebut memperluas kiprahnya dalam pengelolaan program studi, penjaminan mutu, pembinaan kemahasiswaan, serta tata kelola sumber daya institusi.</p>
+                            <p>Kiprah penelitiannya tercermin dalam berbagai publikasi mengenai identitas kebahasaan, kesantunan, wacana media sosial, dan lanskap linguistik. Beberapa di antaranya adalah “The Increase in the Use of the ‘Saya’ Expression among the Sumbawa Millennial Generation in the Globalization Era” (2024), “Discourse analysis on the use of language by fundamentalist and moderate Islamic groups on Facebook” (2025), serta “Available and Affordable Campuses to Expand Learning Opportunities in Higher Education: A Study Of Meaning” (2026). Ia juga meneliti sentimen terhadap kecerdasan buatan dalam bahasa melalui kajian prompt ChatGPT.</p>
+                            <p>Sebagai penulis, Wildan menghasilkan karya seperti “Kontestasi Islam di Facebook (Studi Sosiolinguistik)” (2017), “Linguistik Kekinian” (2020), “Etnografi Komunikasi Papua: Membaca Etnografi Papua dari Sudut Pandang Struktur Wacana Bertamu” (2024), “Buku Ajar Sosiolinguistik” (2025), serta “Pesan untuk Anakku” (2025). Ia turut menulis artikel di media massa dan mempresentasikan kajiannya dalam seminar nasional maupun internasional. Pengabdiannya juga mencakup peran sebagai Dewan Pakar Asosiasi Dosen Bahasa dan Sastra Indonesia wilayah DKI Jakarta Raya serta khatib di sejumlah masjid.</p>
                         </div>
-                        <div
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11px, 0.95vw, 12px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
-                            Wakil Rektor II
-                        </div>
-                    </div>
+                    </details>
                 </div>
 
-                <!-- 6. Dr. Dameis Surya Anggara, S.Pd., M.Pd. -->
-                <div
+                <!-- 6. Assoc. Prof. Dr. Dameis Surya Anggara, S.Pd., M.Pd. -->
+                <div class="yrk-card-bottom"
                     style="flex:1 1 150px; max-width:190px; min-width:130px; display:flex; flex-direction:column; align-items:center; text-align:center; box-sizing:border-box;">
-                    <div
-                        style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
-                        <!-- ===================================================================
-                             [GANTI FOTO 6 DI SINI]: Ubah src di bawah dengan link foto dari CMS
-                             Contoh: <img src="https://cms.unpam.ac.id/storage/...png" ...>
-                             =================================================================== -->
-                        <img src="https://cms.unpam.ac.id/storage/assets/pages/content/Kl9FtmQ5eujdMNoM0vN0PqNeiclilfIiX2DIjA7j.png"
-                            alt="Dr. Dameis Surya Anggara, S.Pd., M.Pd."
-                            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block; margin:0; padding:0; border:0;">
-                    </div>
-                    <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
-                        <div
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(12.5px, 1.15vw, 15px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
-                            ⁠Assoc. Prof. Dr. Dameis Surya Anggara, S.Pd., M.Pd.
+                    <details class="yrk-details">
+                        <summary class="yrk-summary" title="Klik untuk melihat profil Assoc. Prof. Dr. Dameis Surya Anggara, S.Pd., M.Pd.">
+                            <div
+                                style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
+                                <img src="https://cms.unpam.ac.id/storage/assets/pages/content/Kl9FtmQ5eujdMNoM0vN0PqNeiclilfIiX2DIjA7j.png"
+                                    alt="Assoc. Prof. Dr. Dameis Surya Anggara, S.Pd., M.Pd."
+                                    style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block; margin:0; padding:0; border:0;">
+                            </div>
+                            <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
+                                <div class="yrk-name-bottom"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(12.5px, 1.15vw, 15px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
+                                    Assoc. Prof. Dr. Dameis Surya Anggara, S.Pd., M.Pd.
+                                </div>
+                                <div class="yrk-role-bottom"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11px, 0.95vw, 12px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
+                                    Wakil Rektor III
+                                </div>
+                                <span class="yrk-hint">Profil Pimpinan &#9662;</span>
+                            </div>
+                        </summary>
+                        <div class="yrk-profile-box">
+                            <h4>Assoc. Prof. Dr. Dameis Surya Anggara, S.Pd., M.Pd.</h4>
+                            <div class="yrk-profile-role">Wakil Rektor III</div>
+                            <p>Dr. Dameis Surya Anggara, M.Pd. adalah seorang akademisi dengan bidang keilmuan pendidikan dasar, pembelajaran matematika, serta penelitian dan evaluasi pendidikan. Dameis menyelesaikan pendidikan Sarjana Pendidikan Guru Sekolah Dasar di Universitas Negeri Semarang pada 2013, dilanjutkan Magister Pendidikan Dasar dengan konsentrasi Matematika di universitas yang sama pada 2015. Ia kemudian meraih gelar Doktor Penelitian dan Evaluasi Pendidikan dari Universitas Negeri Jakarta pada 2021. Latar belakang tersebut menjadi landasan kiprahnya dalam pengembangan pembelajaran, asesmen, dan kurikulum pendidikan.</p>
+                            <p>Dalam ranah struktural, Dameis mengemban amanah sebagai Wakil Rektor III Universitas Pamulang dengan jabatan akademik Lektor Kepala. Pengalamannya dalam pengembangan institusi juga mencakup peran sebagai ketua Program Kompetisi Kampus Merdeka pada 2022 dan 2023, serta ketua bantuan pemerintah program Rekognisi Pembelajaran Lampau Tipe A pada 2023. Keterlibatan tersebut melengkapi aktivitasnya sebagai pendidik dan peneliti di lingkungan perguruan tinggi.</p>
+                            <p>Kiprah penelitiannya tercermin dalam berbagai publikasi mengenai literasi kuantitatif, pengembangan instrumen penilaian, inovasi media pembelajaran, dan pendidikan inklusif. Beberapa di antaranya adalah “Content validity analysis of literacy assessment instruments” (2023), “Child-Friendly learning media for inclusive schools: A systematic literature review” (2025), serta “Modelling the Impact of Student Resilience on Attrition Risk in Higher Education: A Structural Equation Modelling” (2026). Karya-karya tersebut memperlihatkan cakupan kajiannya, mulai dari kualitas pembelajaran di sekolah dasar hingga persoalan keberlanjutan studi mahasiswa di perguruan tinggi.</p>
+                            <p>Sebagai penulis, Dameis turut menghasilkan karya seperti “Statistika Pendidikan”, “Metode Penelitian”, “Perencanaan Pengajaran”, “Pengembangan Kurikulum”, dan “Instrumen Literasi Kuantitatif SD”, serta sejumlah pedoman akademik dan kemahasiswaan Universitas Pamulang. Ia juga membagikan keilmuannya melalui forum ilmiah dan kegiatan profesional, antara lain sebagai narasumber penyusunan instrumen monitoring pertukaran guru Indonesia–Korea (2019), pelatihan penguatan kapasitas tenaga pelatihan guru madrasah (2021), seminar nasional transformasi pengajaran dan asesmen untuk memperkuat literasi dan numerasi siswa (2024), serta lokakarya pengembangan kurikulum dan sistem pembelajaran Universitas Nusa Bangsa (2025). Selain itu, ia terlibat sebagai pengajar dalam program Pendidikan Profesi Guru.</p>
                         </div>
-                        <div
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11px, 0.95vw, 12px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
-                            Wakil Rektor III
-                        </div>
-                    </div>
+                    </details>
                 </div>
 
                 <!-- 7. Prof. Dr. Oksidelfa Yanto, S.H., M.H. -->
-                <div
+                <div class="yrk-card-bottom"
                     style="flex:1 1 150px; max-width:190px; min-width:130px; display:flex; flex-direction:column; align-items:center; text-align:center; box-sizing:border-box;">
-                    <div
-                        style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
-                        <!-- ===================================================================
-                             [GANTI FOTO 7 DI SINI]: Ubah src di bawah dengan link foto dari CMS
-                             Contoh: <img src="https://cms.unpam.ac.id/storage/...png" ...>
-                             =================================================================== -->
-                        <img src="https://cms.unpam.ac.id/storage/assets/pages/content/W5WHE6I2yHhQXzR0u8DlDcbP4he8LzwgKpbSIKrA.png"
-                            alt="Prof. Dr. Oksidelfa Yanto, S.H., M.H."
-                            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block; margin:0; padding:0; border:0;">
-                    </div>
-                    <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
-                        <div
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(12.5px, 1.15vw, 15px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
-                            Prof. Dr. Oksidelfa Yanto, S.H., M.H.
+                    <details class="yrk-details">
+                        <summary class="yrk-summary" title="Klik untuk melihat profil Prof. Dr. Oksidelfa Yanto, S.H., M.H.">
+                            <div
+                                style="position:relative; width:100%; aspect-ratio:1 / 1.32; border-radius:9999px 9999px 0 0; overflow:hidden; background-color:#8c1004; background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 85% 20%, #e63f1a 0%, #b3160a 50%, #660800 100%); background-size:14px 14px, 14px 14px, 100% 100%; box-shadow:0 10px 24px rgba(133,19,27,0.16); box-sizing:border-box;">
+                                <img src="https://cms.unpam.ac.id/storage/assets/pages/content/W5WHE6I2yHhQXzR0u8DlDcbP4he8LzwgKpbSIKrA.png"
+                                    alt="Prof. Dr. Oksidelfa Yanto, S.H., M.H."
+                                    style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block; margin:0; padding:0; border:0;">
+                            </div>
+                            <div style="width:100%; margin-top:clamp(12px, 1.6vw, 16px); box-sizing:border-box;">
+                                <div class="yrk-name-bottom"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(12.5px, 1.15vw, 15px); font-weight:700; color:#800000; line-height:1.25; margin:0 0 6px 0;">
+                                    Prof. Dr. Oksidelfa Yanto, S.H., M.H.
+                                </div>
+                                <div class="yrk-role-bottom"
+                                    style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11px, 0.95vw, 12px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
+                                    Wakil Rektor IV
+                                </div>
+                                <span class="yrk-hint">Profil Pimpinan &#9662;</span>
+                            </div>
+                        </summary>
+                        <div class="yrk-profile-box">
+                            <h4>Prof. Dr. Oksidelfa Yanto, S.H., M.H.</h4>
+                            <div class="yrk-profile-role">Wakil Rektor IV</div>
+                            <p>Prof. Dr. Oksidelfa Yanto.,S.H.,M.H, adalah seorang akademisi Universitas Pamulang dalam bidang ilmu hukum khususnya keilmuan hukum pidana. Meraih gelar Doktor Pada Program Doktor Ilmu Hukum Universitas Jayabaya Jakarta tahun 2015. Pada Maret 2023 ia meraih Jabatan Akademik Dosen Guru Besar (Profesor) dalam bidang Ilmu Hukum Pidana.</p>
+                            <p>Dalam perjalanan karier akademiknya ia pernah dipercaya mengemban tugas sebagai Ketua Lembaga Penelitian dan Pengabdian Pada Masyarakat (LPPM) Universitas Pamulang (Tahun 2013-2016); Ketua Program Studi Ilmu Hukum S2 Program Pascasarjana Universitas Pamulang (Tahun 2016-2020); Dekan Fakultas Hukum Universitas Pamulang (Tahun 2021-2024); Ketua Program Studi Ilmu Hukum S2 Program Pascasarjana Universitas Pamulang (Tahun 2022-2024); Pelaksana Tugas (PLT) Direktur Program Pascasarjana Universitas Pamulang (Juli-September 2024); dan saat ini Wakil Rektor IV Bidang Kerjasama, Riset dan Pengabdian Kepada Masyarakat Universitas Pamulang (September 2024-Sekarang).</p>
+                            <p>Selama mengabdi sebagai dosen di Universitas Pamulang, ia aktif mempublikasikan karya ilmiah dalam bentuk buku. Lebih kurang sudah 13 karya buku yang dihasilkan diantaranya buku berjudul “Mafia Hukum” (2010) dan buku “Negara Hukum Kepastian, Keadilan Dan Kemanfaatan Hukum Dalam Sistem Peradilan Pidana, Edisi Revisi (2026)”.</p>
+                            <p>Selain dalam bentuk buku, kiprah penelitiannya juga dipublikasikan dalam berbagai jurnal-jurnal ilmiah terindeks Scopus dan terakreditasi Sinta 1 dan 2 Kemdiktisaintek diantaranya: Jurnal IUS: Hukum dan Peradilan FH Universitas Mataram (Sinta 2, 2020) dengan Judul The Light Judgment Decision The Case Of Corruption: The Implications For The Sense Of Public Justice; Jurnal Yustisia (Sinta 2, 2020) dengan Judul The Important Role Of Intellectual Property Centers In Universities In Encouraging The Establishment Of Intellectual Property; Jurnal Sri Wijaya Law Review (Sinta 1, 2022) dengan Judul Can Judges Ignore Justifying And Forgiveness Reasons For Justice And Human Rights; Journal of Indonesian Legal Studies, (Sinta 1, 2025) dengan judul Criminal Acts of Corruption by State Officials in Procurement of Goods and Services: Study of the Role of Justice Collaborators and Whistleblowers in the Age of Technology; Jurnal Legislasi Indonesia, (Sinta 2, 2025) dengan judul “Urgensi Konstruksi Hukum Pengaturan Contempt of Court dalam Proses Peradilan Pidana”. Sampai saat ini sudah ada lebih kurang 80 artikel sudah ditulis dan di publish dalam berbagai jurnal.</p>
+                            <p>Untuk mempertajam analisis intelektualnya dalam bidang ilmu hukum, ia juga menulis opini berupa artikel popular di media massa nasional seperti Media Indonesia, Republika, Seputar Indonesia, Koran Tempo, Suara Pembaruan dll. Kurang lebih sudah ada 350 artikel di Media Massa Nasional dan Lokal yang sudah ditulis dan dipublikasikan.</p>
+                            <p>Sebagai bentuk capaian dan kontribusi profesional, ia menjadi reviewer dan editor/mitra bestari dalam beberapa jurnal ilmiah terakreditasi. Mengajar pada Program Studi Magister/Doktor Ilmu Hukum yang ada di Jakarta dan Jawa Barat dan menjadi promotor/co promotor/penguji eksternal disertasi pada Program Studi Doktor Ilmu Hukum di beberapa Perguruan Tinggi yang ada di Jakarta dan Jawa Barat. Ia juga sering terlibat menjadi Juri dalam Lomba Debat Nasional Konstitusi 4 Pilar Kehidupan Berbangsa dan Bernegara. Menjadi Penilai Beban Kerja Dosen (BKD) di beberapa Perguruan Tinggi. Menjadi nara sumber dalam workshop/webinar/seminar nasional/internasional serta memberikan materi pada pendidikan khusus profesi advokat (peradi, ikadin, dan peradin).</p>
+                            <p>Untuk memperkaya pengalaman organisasinya ia juga terlibat dalam berbagai kepengurusan organisasi diantaranya: Anggota Kongres Advokat Indonesia; Anggota Asosiasi Dosen Indonesia; Anggota Komunitas Penulis Karya Ilmiah Indonesia; Anggota Asosiasi Doktor Hukum Indonesia; Pengurus Organisasi Profesi Masyarakat Hukum Pidana Indonesia (MAHUPIKI); Dewan Pembina Lembaga Bantuan Hukum (LBH) Unggul Kota Tangerang Selatan; Dewan Pembina Pimpinan Cabang Kongres Advokat Indonesia Kota Tangerang Selatan; Pengurus Pusat Asosiasi Pimpinan Perguruan Tinggi Hukum Indonesia (APPTHI) Bidang Riset dan Publikasi Jurnal; Anggota Asosiasi Peneliti dan Pengajar Ilmu Hukum Indonesia.</p>
                         </div>
-                        <div
-                            style="font-family:'Geist',Arial,sans-serif; font-size:clamp(11px, 0.95vw, 12px); font-weight:500; color:#3a0000; line-height:1.35; margin:0;">
-                            Wakil Rektor IV
-                        </div>
-                    </div>
+                    </details>
                 </div>
 
             </div>
@@ -318,7 +465,7 @@
 
         <div style="margin-top:22px; text-align:center;">
             <span
-                style="font-family:'Great Vibes',cursive; font-size:clamp(25px,4vw,42px); font-weight:500; font-style:normal; line-height:1.1; background:linear-gradient(to right,#800000 0%,#e13c23 45%,#800000 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; line-height:1.4;">Berbagi
+                style="font-family:'Great Vibes',cursive; font-size:clamp(25px,4vw,42px); font-weight:500; font-style:normal; line-height:1.4; background:linear-gradient(to right,#800000 0%,#e13c23 45%,#800000 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Berbagi
                 Untuk Negeri</span>
         </div>
 
